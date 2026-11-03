@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dhr00p6e688"]
+
+[ext_resource type="Script" uid="uid://lgmd1o4y1g8j" path="res://player.gd" id="1_myinc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q7ny2"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_q7ny2"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_q7ny2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q7ny2"]
+size = Vector3(1.9871826, 0.023864746, 1.9626465)
+
+[node name="Node3D" type="Node3D" unique_id=409670225]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1316208003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_myinc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1278779209]
+shape = SubResource("CapsuleShape3D_q7ny2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1723621803]
+mesh = SubResource("CapsuleMesh_q7ny2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=56482119]
+transform = Transform3D(4.992, 0, 0, 0, 4.992, 0, 0, 0, 15, 0, 0, 0)
+mesh = SubResource("PlaneMesh_q7ny2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=189505371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=974851107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9999986, -0.0020141404, -0.008148189, -0.003295914)
+shape = SubResource("BoxShape3D_q7ny2")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=244442318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84089756, 8.279921)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2085545648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4200423, 7.3604126)
