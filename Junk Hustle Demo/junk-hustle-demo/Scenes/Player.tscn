@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dvcsy8djloxpj"]
+
+[ext_resource type="Script" uid="uid://bouthugi1w2ns" path="res://Player_Movement.gd" id="1_rpqav"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q7ny2"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_q7ny2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_q7ny2"]
+
+[node name="Player" type="CharacterBody3D" unique_id=603739663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_rpqav")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485817262]
+shape = SubResource("CapsuleShape3D_q7ny2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=338393638]
+unique_name_in_owner = true
+mesh = SubResource("CapsuleMesh_q7ny2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1921209475]
+transform = Transform3D(-1.7484552e-08, 0, -0.11999999, 0, 0.14999999, 0, 0.39999995, 0, -5.245366e-09, 0.0077172816, 0.36164415, 0.47886586)
+mesh = SubResource("BoxMesh_q7ny2")
+
+[node name="Camera Pivot" type="Node3D" parent="." unique_id=906628952]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53191054, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Camera Pivot" unique_id=1792887926]
+transform = Transform3D(1.1356551e-07, 0.5, -0.8660254, -6.556708e-08, 0.8660254, 0.5, 1, 0, 1.3113416e-07, 0, 0, 0)
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="Camera Pivot/SpringArm3D" unique_id=344533503]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.267576e-07, -0.009777904, 4.016936)
