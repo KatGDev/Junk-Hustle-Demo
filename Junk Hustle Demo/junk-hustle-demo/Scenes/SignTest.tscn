@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ckb263ueiwgwf"]
+
+[ext_resource type="Script" uid="uid://2kwrq8073je" path="res://Scripts/signTest.gd" id="1_i28ux"]
+[ext_resource type="PackedScene" uid="uid://bnsasupdvipdc" path="res://Assets/Models/Placeholders/signTest.glb" id="2_bg3nn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gwoe0"]
+size = Vector3(1, 3.3341064, 2.3790894)
+
+[node name="Node3D" type="Node3D" unique_id=1514361397]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1793568863]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("1_i28ux")
+
+[node name="SignModel" parent="StaticBody3D" unique_id=2136029209 instance=ExtResource("2_bg3nn")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=422975809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4988011e-15, 1.1670532, 0.0059509277)
+shape = SubResource("BoxShape3D_gwoe0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="StaticBody3D" unique_id=1730408482]
+
+[node name="Control" type="Control" parent="StaticBody3D/CanvasLayer" unique_id=364324461]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SignLabel" type="Label" parent="StaticBody3D/CanvasLayer/Control" unique_id=1971819139]
+layout_mode = 0
+offset_left = 347.0
+offset_top = 546.0
+offset_right = 387.0
+offset_bottom = 569.0

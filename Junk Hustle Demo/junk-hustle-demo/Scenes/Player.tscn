@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvcsy8djloxpj"]
 
-[ext_resource type="Script" uid="uid://bouthugi1w2ns" path="res://Player_Movement.gd" id="1_rpqav"]
+[ext_resource type="Script" uid="uid://bouthugi1w2ns" path="res://Scripts/Player_Movement.gd" id="1_rpqav"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q7ny2"]
 
@@ -23,9 +23,14 @@ mesh = SubResource("CapsuleMesh_q7ny2")
 transform = Transform3D(-1.7484552e-08, 0, -0.11999999, 0, 0.14999999, 0, 0.39999995, 0, -5.245366e-09, 0.0077172816, 0.36164415, 0.47886586)
 mesh = SubResource("BoxMesh_q7ny2")
 
+[node name="RayCast3D" type="RayCast3D" parent="MeshInstance3D" unique_id=819266892]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -8.742278e-08, -3.5527137e-15, 1, 0, 8.742278e-08, 0, -1, 8.526513e-14, -0.26401162, 2.3841858e-07)
+target_position = Vector3(0, 0, -1.5)
+
 [node name="Camera Pivot" type="Node3D" parent="." unique_id=906628952]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53191054, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.53191054, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="Camera Pivot" unique_id=1792887926]
 transform = Transform3D(1.1356551e-07, 0.5, -0.8660254, -6.556708e-08, 0.8660254, 0.5, 1, 0, 1.3113416e-07, 0, 0, 0)
