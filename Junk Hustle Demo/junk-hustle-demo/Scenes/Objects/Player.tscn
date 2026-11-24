@@ -6,18 +6,22 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_q7ny2"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3is0a"]
+albedo_color = Color(0.2155365, 0.5508575, 0.8511442, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_q7ny2"]
 
-[node name="Player" type="CharacterBody3D" unique_id=603739663]
+[node name="Player" type="CharacterBody3D" unique_id=603739663 groups=["player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_rpqav")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485817262]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485817262 groups=["player"]]
 shape = SubResource("CapsuleShape3D_q7ny2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=338393638]
 unique_name_in_owner = true
 mesh = SubResource("CapsuleMesh_q7ny2")
+surface_material_override/0 = SubResource("StandardMaterial3D_3is0a")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1921209475]
 transform = Transform3D(-1.7484552e-08, 0, -0.11999999, 0, 0.14999999, 0, 0.39999995, 0, -5.245366e-09, 0.0077172816, 0.36164415, 0.47886586)

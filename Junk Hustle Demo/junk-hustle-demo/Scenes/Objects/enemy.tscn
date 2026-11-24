@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bpwh5t1mil1ab"]
+
+[ext_resource type="Script" uid="uid://b7ns6k75dx6ff" path="res://Scripts/enemy.gd" id="1_7ifby"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_q7ny2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bdkds"]
+vertex_color_is_srgb = true
+albedo_color = Color(0.9135565, 0, 0.18968025, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k3xos"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nukgi"]
+
+[node name="enemy" type="CharacterBody3D" unique_id=1766990485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_7ifby")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=3778575]
+mesh = SubResource("CapsuleMesh_q7ny2")
+surface_material_override/0 = SubResource("StandardMaterial3D_bdkds")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=344594048]
+shape = SubResource("CapsuleShape3D_k3xos")
+
+[node name="DetectionRadius" type="Area3D" parent="." unique_id=1599094886]
+unique_name_in_owner = true
+
+[node name="DetectionArea" type="CollisionShape3D" parent="DetectionRadius" unique_id=890052143]
+unique_name_in_owner = true
+shape = SubResource("SphereShape3D_nukgi")
+debug_color = Color(0.2793305, 0.56596905, 0.7610003, 0.41960785)

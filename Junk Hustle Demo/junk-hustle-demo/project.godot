@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="JunkHustleDemo"
-run/main_scene="res://Scenes/TestingGround.tscn"
+run/main_scene="res://Scenes/playableAreas/TestingGround.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,11 @@ config/icon="res://icon.svg"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+player="player character"
+trash_log_label=""
 
 [importer_defaults]
 
