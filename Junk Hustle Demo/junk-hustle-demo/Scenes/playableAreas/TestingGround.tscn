@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://cy5i8tb2vm7wj" path="res://Assets/Textures/Placeholder Textures/templategrid/TemplateGrid_albedo.png" id="3_nukgi"]
 [ext_resource type="PackedScene" uid="uid://bpwh5t1mil1ab" path="res://Scenes/Objects/enemy.tscn" id="4_acg8c"]
 [ext_resource type="PackedScene" uid="uid://dvm7o017otns4" path="res://Scenes/Objects/trashcan1.tscn" id="5_nukgi"]
+[ext_resource type="PackedScene" uid="uid://ceblcdnscy2uu" path="res://Scenes/Objects/respawn_point.tscn" id="6_m2wkw"]
+[ext_resource type="PackedScene" uid="uid://cnsr65qnq4dfx" path="res://Scenes/Objects/moving_platform.tscn" id="7_05cxf"]
+[ext_resource type="PackedScene" uid="uid://dovfk6rf1gi6j" path="res://Scenes/Objects/death_trigger.tscn" id="7_qefwy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q7ny2"]
 size = Vector3(4, 1.4991455, 3)
@@ -42,14 +45,8 @@ size = Vector3(1, 0.008911133, 1)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2085545648]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 9.293099, -0.016478777)
 
-[node name="Sign" parent="." unique_id=1514361397 instance=ExtResource("1_2ajmb")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 7.1674995, 0.27485308, -22.893959)
-
-[node name="Player" parent="." unique_id=603739663 instance=ExtResource("2_acg8c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.0327, 1.3001661, -17.078342)
-
 [node name="JumpArea" type="Node3D" parent="." unique_id=1333202817]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 9)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="JumpArea" unique_id=1076966425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 15)
@@ -311,6 +308,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.18
 mesh = SubResource("BoxMesh_lf183")
 
 [node name="PillarArea" type="Node3D" parent="." unique_id=209042228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 7)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="PillarArea" unique_id=1812911162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 5)
@@ -445,6 +443,7 @@ transform = Transform3D(2, 0, 0, 0, 6.4, 0, 0, 0, 2, 0, 6, 0)
 mesh = SubResource("CylinderMesh_q7ny2")
 
 [node name="TestAreaFloor" type="Node3D" parent="." unique_id=1292253422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 8)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="TestAreaFloor" unique_id=1243141130]
 
@@ -457,8 +456,104 @@ transform = Transform3D(60.01, 0, 0, 0, 60.01, 0, 0, 0, 60.01, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_dskp3")
 mesh = SubResource("BoxMesh_q7ny2")
 
-[node name="enemy" parent="." unique_id=1766990485 instance=ExtResource("4_acg8c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.2987423, -13)
+[node name="StaticBody3D2" type="StaticBody3D" parent="TestAreaFloor" unique_id=1024892254]
+transform = Transform3D(0.099999964, 0, 0, 0, 1, 0, 0, 0, 0.099999964, -13, 15, -3)
 
-[node name="StaticBody3D" parent="." unique_id=1111421474 instance=ExtResource("5_nukgi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -23)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestAreaFloor/StaticBody3D2" unique_id=2123026159]
+transform = Transform3D(60.008694, 0, 0, 0, 60.008694, 0, 0, 0, 60.008694, 0, 0.06392573, 0)
+shape = SubResource("BoxShape3D_k3xos")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestAreaFloor/StaticBody3D2" unique_id=67043912]
+transform = Transform3D(60.01, 0, 0, 0, 60.01, 0, 0, 0, 60.01, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_dskp3")
+mesh = SubResource("BoxMesh_q7ny2")
+
+[node name="Objects" type="Node3D" parent="." unique_id=1755224404]
+
+[node name="Trashcan" parent="Objects" unique_id=1111421474 instance=ExtResource("5_nukgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -18)
+
+[node name="enemy" parent="Objects" unique_id=1766990485 instance=ExtResource("4_acg8c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.2987423, 21)
+
+[node name="RespawnPoint2" parent="Objects" unique_id=508719737 instance=ExtResource("6_m2wkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.572323, 0.30016708, 4.1257715)
+
+[node name="RespawnPoint" parent="Objects" unique_id=224284351 instance=ExtResource("6_m2wkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.457293, 0.30016518, -0.83054924)
+
+[node name="Player" parent="Objects" unique_id=603739663 instance=ExtResource("2_acg8c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.0327, 1.3001661, -12.078342)
+
+[node name="Sign" parent="Objects" unique_id=1514361397 instance=ExtResource("1_2ajmb")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 7.1674995, 0.27485308, -17.893959)
+
+[node name="Death Triggers" type="Node3D" parent="." unique_id=1517139749]
+transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, 32.734894, -14.999998, -28.711174)
+
+[node name="DeathTrigger3" parent="Death Triggers" unique_id=1483350412 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9999998, 0, 0)
+
+[node name="DeathTrigger2" parent="Death Triggers" unique_id=1024873588 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9999999, 0, 0)
+
+[node name="DeathTrigger" parent="Death Triggers" unique_id=1795362045 instance=ExtResource("7_qefwy")]
+
+[node name="DeathTrigger4" parent="Death Triggers" unique_id=322588390 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9999995, 0, 0)
+
+[node name="DeathTrigger5" parent="Death Triggers" unique_id=1916664984 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9999995, 0, 0.99999994)
+
+[node name="DeathTrigger6" parent="Death Triggers" unique_id=887411066 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999976, 0, 0.99999994)
+
+[node name="DeathTrigger7" parent="Death Triggers" unique_id=1859969847 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.99999994)
+
+[node name="DeathTrigger8" parent="Death Triggers" unique_id=2057032055 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9999993, 0, 0.99999994)
+
+[node name="DeathTrigger9" parent="Death Triggers" unique_id=1439638896 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9999995, 0, 1.9999999)
+
+[node name="DeathTrigger10" parent="Death Triggers" unique_id=2105169949 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9999997, 0, 1.9999999)
+
+[node name="DeathTrigger11" parent="Death Triggers" unique_id=1102506416 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.9999999)
+
+[node name="DeathTrigger12" parent="Death Triggers" unique_id=737201846 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9999993, 0, 1.9999999)
+
+[node name="DeathTrigger13" parent="Death Triggers" unique_id=1763838174 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9999995, 0, 2.9999995)
+
+[node name="DeathTrigger14" parent="Death Triggers" unique_id=2004021570 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9999995, 0, 2.9999995)
+
+[node name="DeathTrigger15" parent="Death Triggers" unique_id=759184011 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.9999995)
+
+[node name="DeathTrigger16" parent="Death Triggers" unique_id=305419528 instance=ExtResource("7_qefwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9999993, 0, 2.9999995)
+
+[node name="MovingPlatforms" type="Node3D" parent="." unique_id=1941459340]
+
+[node name="MovingPlatform" parent="MovingPlatforms" unique_id=2022865184 instance=ExtResource("7_05cxf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.122692, 2.3001652, -14.806856)
+
+[node name="MovingPlatform2" parent="MovingPlatforms" unique_id=1280953871 instance=ExtResource("7_05cxf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.122692, 4.300165, -11.806856)
+target_offset = Vector3(-6, 0, 0)
+
+[node name="MovingPlatform3" parent="MovingPlatforms" unique_id=1889415372 instance=ExtResource("7_05cxf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.111732, 6.314763, -7.8067884)
+
+[node name="MovingPlatform4" parent="MovingPlatforms" unique_id=1874543436 instance=ExtResource("7_05cxf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1117325, 8.314763, -4.8067884)
+target_offset = Vector3(-6, 0, 0)
+
+[node name="MovingPlatform5" parent="MovingPlatforms" unique_id=1459124093 instance=ExtResource("7_05cxf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1117325, 8.314763, -0.80678844)
+target_offset = Vector3(0, 6, 0)

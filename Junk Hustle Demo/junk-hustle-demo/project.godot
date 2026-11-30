@@ -13,7 +13,6 @@ config_version=5
 config/name="JunkHustleDemo"
 run/main_scene="res://Scenes/playableAreas/TestingGround.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
 
 [display]
 
@@ -24,6 +23,7 @@ window/stretch/aspect="expand"
 
 player="player character"
 trash_log_label=""
+respawn_point=""
 
 [importer_defaults]
 

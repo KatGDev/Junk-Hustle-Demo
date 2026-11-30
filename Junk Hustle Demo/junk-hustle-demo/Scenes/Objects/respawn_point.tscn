@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ceblcdnscy2uu"]
+
+[ext_resource type="Script" uid="uid://bdjrtd8l48vpv" path="res://Scripts/respawn_point.gd" id="1_35ujj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bdkds"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k3xos"]
+
+[node name="Area3D" type="Area3D" unique_id=1018077054]
+transform = Transform3D(1, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.050194234, 0)
+script = ExtResource("1_35ujj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1582432554]
+mesh = SubResource("BoxMesh_bdkds")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1393954314]
+shape = SubResource("BoxShape3D_k3xos")

@@ -43,3 +43,25 @@ spring_length = 4.0
 [node name="Camera3D" type="Camera3D" parent="Camera Pivot/SpringArm3D" unique_id=344533503]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.267576e-07, -0.009777904, 4.016936)
+cull_mask = 1048573
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1614089633]
+
+[node name="DamageFlash" type="ColorRect" parent="HUD" unique_id=568695029]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7294118, 0, 0.14901961, 0)
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=1780999532]
+offset_left = 923.0
+offset_right = 1151.0
+offset_bottom = 33.0
+
+[node name="DamageNotification" type="Label" parent="HUD" unique_id=1130185228]
+offset_top = 33.0
+offset_right = 174.0
+offset_bottom = 56.0

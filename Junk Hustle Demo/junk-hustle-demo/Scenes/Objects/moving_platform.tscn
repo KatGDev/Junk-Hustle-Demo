@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cnsr65qnq4dfx"]
+
+[ext_resource type="Script" uid="uid://c4n0o0vfieg0" path="res://Scripts/moving_platform.gd" id="1_3al7h"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_k3xos"]
+size = Vector3(3, 0.2006953, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q7ny2"]
+size = Vector3(3, 0.19195557, 3)
+
+[node name="MovingPlatform" type="Node3D" unique_id=2022865184]
+script = ExtResource("1_3al7h")
+
+[node name="PlatformBody" type="AnimatableBody3D" parent="." unique_id=53883387]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlatformBody" unique_id=590259496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10775718, 0)
+mesh = SubResource("BoxMesh_k3xos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlatformBody" unique_id=1626484792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10800171, 0)
+shape = SubResource("BoxShape3D_q7ny2")
