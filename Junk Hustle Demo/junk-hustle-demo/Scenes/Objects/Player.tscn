@@ -1,36 +1,19 @@
 [gd_scene format=3 uid="uid://dvcsy8djloxpj"]
 
 [ext_resource type="Script" uid="uid://bouthugi1w2ns" path="res://Scripts/Player_Movement.gd" id="1_rpqav"]
+[ext_resource type="PackedScene" uid="uid://dx0anx1fijwyt" path="res://Scenes/RatMerch.glb" id="2_t86h6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q7ny2"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_q7ny2"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3is0a"]
-albedo_color = Color(0.2155365, 0.5508575, 0.8511442, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_q7ny2"]
 
 [node name="Player" type="CharacterBody3D" unique_id=603739663 groups=["player"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1.0138133, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_rpqav")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485817262 groups=["player"]]
+visible = false
 shape = SubResource("CapsuleShape3D_q7ny2")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=338393638]
-unique_name_in_owner = true
-mesh = SubResource("CapsuleMesh_q7ny2")
-surface_material_override/0 = SubResource("StandardMaterial3D_3is0a")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1921209475]
-transform = Transform3D(-1.7484552e-08, 0, -0.11999999, 0, 0.14999999, 0, 0.39999995, 0, -5.245366e-09, 0.0077172816, 0.36164415, 0.47886586)
-mesh = SubResource("BoxMesh_q7ny2")
-
-[node name="RayCast3D" type="RayCast3D" parent="MeshInstance3D" unique_id=819266892]
-unique_name_in_owner = true
-transform = Transform3D(-1, 0, -8.742278e-08, -3.5527137e-15, 1, 0, 8.742278e-08, 0, -1, 8.526513e-14, -0.26401162, 2.3841858e-07)
-target_position = Vector3(0, 0, -1.5)
 
 [node name="Camera Pivot" type="Node3D" parent="." unique_id=906628952]
 unique_name_in_owner = true
@@ -65,3 +48,16 @@ offset_bottom = 33.0
 offset_top = 33.0
 offset_right = 174.0
 offset_bottom = 56.0
+
+[node name="RatMerch" parent="." unique_id=848900657 instance=ExtResource("2_t86h6")]
+unique_name_in_owner = true
+transform = Transform3D(1.7459615, 0, 0, 0, 2.084605, 0, 0, 0, 2.0899096, -0.07168931, -0.99310464, -0.066746235)
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=145214682]
+unique_name_in_owner = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1921209475]
+transform = Transform3D(-1.7484552e-08, 0, -0.11999999, 0, 0.14999999, 0, 0.39999995, 0, -5.245366e-09, 0.007717282, 0.36164415, 0.47886586)
+mesh = SubResource("BoxMesh_q7ny2")
+
+[editable path="RatMerch"]

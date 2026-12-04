@@ -50,7 +50,7 @@ var _can_double_jump := false
 
 @onready var _camera_pivot: Node3D = %"Camera Pivot"
 @onready var _camera: Camera3D = %Camera3D
-@onready var _model: Node3D = %MeshInstance3D
+@onready var _model: Node3D = %RatMerch
 @onready var _interaction_ray: RayCast3D = %RayCast3D
 
 @onready var _health_bar: ProgressBar = $HUD/HealthBar
@@ -128,7 +128,7 @@ func _physics_process(delta: float) -> void:
 		elif _can_double_jump:
 			velocity.y = jump_impulse
 			_can_double_jump = false
-
+	print("Input: ", raw_input, " | Vel: ", velocity)
 	move_and_slide()
 
 	# --- Model Rotation ---
