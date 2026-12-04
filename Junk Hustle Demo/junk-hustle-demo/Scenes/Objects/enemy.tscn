@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7ns6k75dx6ff" path="res://Scripts/enemy.gd" id="1_7ifby"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_q7ny2"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6jpb3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bdkds"]
 vertex_color_is_srgb = true
@@ -17,7 +17,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_7ifby")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=3778575]
-mesh = SubResource("CapsuleMesh_q7ny2")
+mesh = SubResource("CapsuleMesh_6jpb3")
 surface_material_override/0 = SubResource("StandardMaterial3D_bdkds")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=344594048]

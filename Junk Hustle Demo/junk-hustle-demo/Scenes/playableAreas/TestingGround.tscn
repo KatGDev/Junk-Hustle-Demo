@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://butquw31t56dn" path="res://Assets/buildings/metal_toolbox_4k.glb" id="21_lu5xq"]
 [ext_resource type="PackedScene" uid="uid://bwf8upbtn4gc4" path="res://Assets/buildings/medical_box_4k.glb" id="22_1ck1n"]
 [ext_resource type="PackedScene" uid="uid://bm057wvsdsobf" path="res://Assets/buildings/Apocalyptic Buildings -Ian Hubert Inspired.glb" id="23_onirk"]
+[ext_resource type="PackedScene" uid="uid://ok7n7n5qy4xu" path="res://Assets/buildings/NewBuilding-KA2.glb" id="24_odvc2"]
+[ext_resource type="PackedScene" uid="uid://cnir3fwtvetc8" path="res://Assets/buildings/Building_Bad_KA.glb" id="25_tf6h4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q7ny2"]
 size = Vector3(4, 1.4991455, 3)
@@ -591,7 +593,7 @@ material_override = SubResource("StandardMaterial3D_3cbms")
 mesh = SubResource("BoxMesh_s8g78")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="TestAreaFloor/StaticBody3D" unique_id=1725872886]
-transform = Transform3D(41.79154, 0, 0, 0, 60.008694, 0, 0, 0, 40.974705, -44.55419, -30.017605, 51.750317)
+transform = Transform3D(58.25613, 0, 0, 0, 60.008694, 0, 0, 0, 40.974705, -42.80382, -30.017605, 51.750317)
 material_override = SubResource("StandardMaterial3D_3cbms")
 mesh = SubResource("BoxMesh_s8g78")
 
@@ -1006,4 +1008,37 @@ transform = Transform3D(16.360353, 0, 0, 0, 17.408514, 0, 0, 0, 15.386476, -90.5
 transform = Transform3D(16.360353, 0, 0, 0, 17.408514, 0, 0, 0, 15.386476, -126.296844, 0.58586556, -26.217598)
 
 [node name="Apocalyptic Buildings -Ian Hubert Inspired" parent="." unique_id=584417499 instance=ExtResource("23_onirk")]
-transform = Transform3D(-0.018634267, 0, 1.8437731, 0, 1.6476517, 0, -1.5665224, 0, -0.02193225, 102.19947, 0.26644325, 14.071625)
+transform = Transform3D(-0.018634267, 0, 1.8437731, 0, 1.6476517, 0, -1.5665224, 0, -0.02193225, 102.19947, 0.26644325, 26.546936)
+
+[node name="NewBuilding-KA2" parent="." unique_id=1337057671 instance=ExtResource("24_odvc2")]
+transform = Transform3D(2.3346062, 0, 0, 0, 2.5425289, 0, 0, 0, 3.1207309, -60.94925, 0.11211109, 80.733505)
+
+[node name="NewBuilding-KA3" parent="." unique_id=611303228 instance=ExtResource("24_odvc2")]
+transform = Transform3D(3.3299494, 0, 0, 0, 2.531069, 0, 0, 0, 3.0411983, -83.89363, 0.17780209, 80.35887)
+
+[node name="Building_Bad_KA" parent="." unique_id=770257767 instance=ExtResource("25_tf6h4")]
+transform = Transform3D(-0.053759072, 0, 2.5900211, 0, 2.531879, 0, -3.763504, 0, -0.036996674, -117.398346, 0.12454705, 81.48728)
+
+[node name="Building_Bad_KA2" parent="." unique_id=65314918 instance=ExtResource("25_tf6h4")]
+transform = Transform3D(4.641338, 0, 0, 0, 2.466288, 0, 0, 0, 1.6046664, -24.196442, -0.37186337, -73.22435)
+
+[node name="Building_Bad_KA3" parent="." unique_id=98076914 instance=ExtResource("25_tf6h4")]
+transform = Transform3D(3.2685792, 0, 0, 0, 2.403608, 0, 0, 0, 2.7772224, 6.7548704, 0.12455468, -68.192215)
+
+[node name="NewBuilding-KA4" parent="." unique_id=109901451 instance=ExtResource("24_odvc2")]
+transform = Transform3D(1.6729939, 0, 0, 0, 1, 0, 0, 0, 1.5998263, 2.049677, 18.751278, -71.19859)
+
+[node name="NewBuilding-KA5" parent="." unique_id=1200282881 instance=ExtResource("24_odvc2")]
+transform = Transform3D(0.04413886, 0, 1.8198717, 0, 2.1940105, 0, -2.2560737, 0, 0.0356048, -59.682167, 19.661083, 83.38421)
+
+[node name="Building_Bad_KA4" parent="." unique_id=419020320 instance=ExtResource("25_tf6h4")]
+transform = Transform3D(3.6724427, 0, 0, 0, 2.3825426, 0, 0, 0, 3.9096997, 31.847878, 0.27815342, -67.27425)
+
+[node name="Building_Bad_KA5" parent="." unique_id=1463824210 instance=ExtResource("25_tf6h4")]
+transform = Transform3D(3.6724427, 0, 0, 0, 2.3825426, 0, 0, 0, 3.9096997, 31.879982, 17.915806, -66.469986)
+
+[node name="football_4k" parent="." unique_id=1832409608 instance=ExtResource("14_4w8e0")]
+transform = Transform3D(5.1293154, 0, 3.013037, 0, 8.468137, 0, -3.4779189, 0, 4.443696, -9.519068, 0.04481983, -64.77966)
+
+[node name="good building3" parent="." unique_id=201236694 instance=ExtResource("10_s7qet")]
+transform = Transform3D(16.242277, 0, 0, 0, 33.795982, 0, 0, 0, 18.248108, 68.76285, 0.04633802, -85.516556)
