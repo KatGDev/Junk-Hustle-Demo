@@ -1,24 +1,23 @@
 [gd_scene format=3 uid="uid://bpwh5t1mil1ab"]
 
 [ext_resource type="Script" uid="uid://b7ns6k75dx6ff" path="res://Scripts/enemy.gd" id="1_7ifby"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_6jpb3"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bdkds"]
-vertex_color_is_srgb = true
-albedo_color = Color(0.9135565, 0, 0.18968025, 1)
+[ext_resource type="PackedScene" uid="uid://c7im68cv0scpw" path="res://Scenes/Idle_Scavenger.glb" id="2_8ypxt"]
+[ext_resource type="Animation" uid="uid://b3piwofasio1n" path="res://Scenes/item_found.anim" id="3_vm7cc"]
+[ext_resource type="Animation" uid="uid://c5e8kygh62nj6" path="res://Scenes/walk.anim" id="4_osb2a"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k3xos"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_nukgi"]
 
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v3p23"]
+_data = {
+&"item_found": ExtResource("3_vm7cc"),
+&"walk": ExtResource("4_osb2a")
+}
+
 [node name="enemy" type="CharacterBody3D" unique_id=1766990485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_7ifby")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=3778575]
-mesh = SubResource("CapsuleMesh_6jpb3")
-surface_material_override/0 = SubResource("StandardMaterial3D_bdkds")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=344594048]
 shape = SubResource("CapsuleShape3D_k3xos")
@@ -30,3 +29,42 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 shape = SubResource("SphereShape3D_nukgi")
 debug_color = Color(0.2793305, 0.56596905, 0.7610003, 0.41960785)
+
+[node name="Enemy" parent="." unique_id=776742295 instance=ExtResource("2_8ypxt")]
+transform = Transform3D(-0.3729892, 0, 0.0040270747, 0, 0.394362, 0, -0.0032838562, 0, -0.45740587, 0, -0.980141, -0.09651476)
+
+[node name="Skeleton3D" parent="Enemy/Armature" parent_id_path=PackedInt32Array(776742295, 2143028913) index="0" unique_id=779783335]
+bones/0/position = Vector3(0.0022539133, -0.017192274, -1.2587222)
+bones/0/rotation = Quaternion(-0.7271219, 0.025278678, -0.013935978, 0.68590134)
+bones/1/rotation = Quaternion(0.034893166, 0.17377073, 0.9841059, 0.011037629)
+bones/2/rotation = Quaternion(-0.47966143, -0.021932648, 0.018214883, 0.8769904)
+bones/3/rotation = Quaternion(0.60995364, -0.015231405, 0.020142324, 0.7920346)
+bones/4/rotation = Quaternion(0.18610665, 0.004950936, 0.028155474, 0.98211366)
+bones/6/rotation = Quaternion(-0.084155396, -0.016995933, 0.99624527, -0.011157476)
+bones/7/rotation = Quaternion(-0.08779147, 0.021423843, 0.013021873, 0.9958234)
+bones/8/rotation = Quaternion(0.6180718, -0.018353187, -0.0717884, 0.78262186)
+bones/9/rotation = Quaternion(0.20896722, -0.0029287948, -0.030040363, 0.9774568)
+bones/11/rotation = Quaternion(0.11059097, 0.0030639404, 0.0018175815, 0.99385965)
+bones/12/rotation = Quaternion(0.0056677423, 0.0010623486, 0.001921545, 0.9999816)
+bones/13/rotation = Quaternion(0.005669417, 0.0010246687, 0.0019283632, 0.9999815)
+bones/14/rotation = Quaternion(0.6592646, 0.31705165, -0.57294977, 0.36956316)
+bones/15/rotation = Quaternion(0.31681207, 0.0571376, 0.09390195, 0.9420976)
+bones/16/rotation = Quaternion(-0.008656404, -0.009595177, 0.07055714, 0.9974241)
+bones/17/rotation = Quaternion(-0.0476613, 0.9685532, -0.053824097, -0.23819341)
+bones/18/rotation = Quaternion(-0.23319547, -0.01773259, -0.09087363, 0.96801215)
+bones/19/rotation = Quaternion(-0.17188157, 0.0044803643, -0.04303048, 0.9841672)
+bones/20/rotation = Quaternion(0.041451354, -0.011707782, -0.0210599, 0.9988499)
+bones/22/rotation = Quaternion(-0.06833595, -0.0036074014, 0.00087586255, 0.99765545)
+bones/23/rotation = Quaternion(-0.023352621, -0.035296887, -0.019609176, 0.99891156)
+bones/25/rotation = Quaternion(0.6376013, -0.3340884, 0.5967588, 0.35458216)
+bones/26/rotation = Quaternion(0.3064566, -0.020561004, -0.10766113, 0.9455531)
+bones/27/rotation = Quaternion(-0.015147891, 0.020073367, -0.131507, 0.9909963)
+bones/28/rotation = Quaternion(-0.040779002, 0.020223962, -0.04971212, 0.9977258)
+bones/29/rotation = Quaternion(0.19601378, 0.009914919, 0.0008283831, 0.9805507)
+bones/30/rotation = Quaternion(0.29700318, 0.0077396054, -0.02537281, 0.954508)
+bones/31/rotation = Quaternion(-0.015506239, -0.0024752654, 0.006523947, 0.99985546)
+
+[node name="AnimationPlayer" parent="Enemy" index="1" unique_id=1910656709]
+libraries/AnimLib = SubResource("AnimationLibrary_v3p23")
+
+[editable path="Enemy"]
