@@ -1,18 +1,46 @@
 [gd_scene format=3 uid="uid://dvcsy8djloxpj"]
 
 [ext_resource type="Script" uid="uid://bouthugi1w2ns" path="res://Scripts/Player_Movement.gd" id="1_rpqav"]
-[ext_resource type="PackedScene" uid="uid://dx0anx1fijwyt" path="res://Scenes/RatMerch.glb" id="2_t86h6"]
+[ext_resource type="Texture2D" uid="uid://u5s3mah0m42g" path="res://Assets/Junk_Hustle_2D_Assets/cans_broken.png" id="2_s8rx5"]
+[ext_resource type="PackedScene" uid="uid://dx0anx1fijwyt" path="res://Assets/Models/Imported Assets/RatMerch.glb" id="2_t86h6"]
+[ext_resource type="Texture2D" uid="uid://b02phovtwhu7b" path="res://Assets/Models/Imported Assets/RatMerch_Untitled.png" id="3_5f5w1"]
+[ext_resource type="Texture2D" uid="uid://87lr0crjrksb" path="res://Assets/Junk_Hustle_2D_Assets/football.png" id="3_oej56"]
+[ext_resource type="Texture2D" uid="uid://d3oio4t40r3vq" path="res://Assets/Junk_Hustle_2D_Assets/casset_player.png" id="4_ff814"]
+[ext_resource type="Texture2D" uid="uid://cdd2fqhvtwfey" path="res://Assets/Junk_Hustle_2D_Assets/backpack.png" id="4_r6m6p"]
+[ext_resource type="Texture2D" uid="uid://c6l1qgj5lecs3" path="res://Assets/Junk_Hustle_2D_Assets/cans_unbroken.png" id="5_n7c1o"]
+[ext_resource type="Texture2D" uid="uid://dhlepdyxm1cdl" path="res://Assets/Junk_Hustle_2D_Assets/gascan.png" id="6_12acn"]
+[ext_resource type="Texture2D" uid="uid://bjvx5pogvu86u" path="res://Assets/Junk_Hustle_2D_Assets/soup_can.png" id="7_8ydoy"]
+[ext_resource type="Texture2D" uid="uid://vlp3ncnydlt1" path="res://Assets/Junk_Hustle_2D_Assets/ducky.png" id="8_a48mv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r6m6p"]
+albedo_texture = ExtResource("3_5f5w1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q7ny2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q7ny2"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_q7ny2"]
 
 [node name="Player" type="CharacterBody3D" unique_id=603739663 groups=["player"]]
 transform = Transform3D(1.0138133, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_rpqav")
+item_icons = {
+"Bent Soda Can": ExtResource("2_s8rx5"),
+"Full Soda Can": ExtResource("5_n7c1o"),
+"Gas Canister": ExtResource("6_12acn"),
+"Old Football": ExtResource("3_oej56"),
+"Rubber Duck": ExtResource("8_a48mv"),
+"Soup Can": ExtResource("7_8ydoy"),
+"Vintage Cassette Player": ExtResource("4_ff814")
+}
+
+[node name="RatMerch" parent="." unique_id=848900657 instance=ExtResource("2_t86h6")]
+unique_name_in_owner = true
+transform = Transform3D(1.7459618, 0, 0, 0, 2.084605, 0, 0, 0, 2.0899096, -0.07168931, -0.99310464, -0.066746235)
+
+[node name="Ratmerch" parent="RatMerch" index="1" unique_id=464356160]
+material_override = SubResource("StandardMaterial3D_r6m6p")
+surface_material_override/0 = SubResource("StandardMaterial3D_q7ny2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=485817262 groups=["player"]]
-visible = false
 shape = SubResource("CapsuleShape3D_q7ny2")
 
 [node name="Camera Pivot" type="Node3D" parent="." unique_id=906628952]
@@ -30,6 +58,12 @@ cull_mask = 1048573
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1614089633]
 
+[node name="Backpack" type="Sprite2D" parent="HUD" unique_id=965659003]
+texture_filter = 1
+position = Vector2(211, 81)
+scale = Vector2(2.3, 2.41)
+texture = ExtResource("4_r6m6p")
+
 [node name="DamageFlash" type="ColorRect" parent="HUD" unique_id=568695029]
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,8 +74,7 @@ mouse_filter = 2
 color = Color(0.7294118, 0, 0.14901961, 0)
 
 [node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=1780999532]
-offset_left = 923.0
-offset_right = 1151.0
+offset_right = 228.0
 offset_bottom = 33.0
 
 [node name="DamageNotification" type="Label" parent="HUD" unique_id=1130185228]
@@ -49,15 +82,17 @@ offset_top = 33.0
 offset_right = 174.0
 offset_bottom = 56.0
 
-[node name="RatMerch" parent="." unique_id=848900657 instance=ExtResource("2_t86h6")]
-unique_name_in_owner = true
-transform = Transform3D(1.7459615, 0, 0, 0, 2.084605, 0, 0, 0, 2.0899096, -0.07168931, -0.99310464, -0.066746235)
+[node name="Label" type="Label" parent="HUD" unique_id=1543222541]
+texture_filter = 1
+offset_left = 251.0
+offset_top = 73.0
+offset_right = 291.0
+offset_bottom = 96.0
+text = "[Tab}"
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=145214682]
 unique_name_in_owner = true
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1921209475]
-transform = Transform3D(-1.7484552e-08, 0, -0.11999999, 0, 0.14999999, 0, 0.39999995, 0, -5.245366e-09, 0.007717282, 0.36164415, 0.47886586)
-mesh = SubResource("BoxMesh_q7ny2")
+transform = Transform3D(-4.3711402e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(1, 0, 0)
 
 [editable path="RatMerch"]

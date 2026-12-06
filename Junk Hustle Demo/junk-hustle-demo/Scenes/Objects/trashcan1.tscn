@@ -21,5 +21,6 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=906423503 groups=["trash_log_label"]]
 unique_name_in_owner = true
-offset_right = 40.0
-offset_bottom = 23.0
+offset_top = 92.0
+offset_right = 42.0
+offset_bottom = 115.0

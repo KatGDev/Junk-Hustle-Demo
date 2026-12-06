@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 			sign_label.visible = false
 
 # This function is triggered when the player looks at the sign and presses E
-func interact() -> void:
+func interact(_interactor: Node = null) -> void:
 	# This prints directly to the Godot Editor console at the bottom
 	print("INTERACTED WITH SIGN: ", sign_text)
 	

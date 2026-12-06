@@ -19,21 +19,24 @@ extends StaticBody3D
 		"Crumpled Receipt",
 		"Half-Eaten Bagel",
 		"Bent Soda Can",
+		"Old Football",
 		"Soggy Newspaper",
 	],
 	"Uncommon": [
 		"Tarnished Spoon",
+		"Full Soda Can",
 		"Faded Bandana",
 		"Cracked Sunglasses",
 		"Oddly Clean Sock",
 	],
 	"Rare": [
-		"Vintage Cassette Tape",
+		"Vintage Cassette Player",
 		"Polished Brass Key",
-		"Neon Wristband",
+		"Gas Canister",
+		"Soup Can",
 	],
 	"Ultra Rare": [
-		"Golden Rubber Duck",
+		"Rubber Duck",
 		"Crown of Tin Foil",
 	],
 }
@@ -46,7 +49,7 @@ func _process(delta: float) -> void:
 	if _cooldown_remaining > 0.0:
 		_cooldown_remaining -= delta
 
-func interact() -> void:
+func interact(interactor: Node = null) -> void:
 	if _is_digging:
 		_show_message("Already digging through the trash...", 1.5)
 		return
@@ -55,19 +58,29 @@ func interact() -> void:
 		_show_message("Nothing else right now. Wait %.1fs." % _cooldown_remaining, 1.5)
 		return
 
-	_start_digging()
+	_start_digging(interactor)
 
-func _start_digging() -> void:
+func _start_digging(interactor: Node = null) -> void:
 	_is_digging = true
 	_show_message("Digging through the trash...", dig_duration + 0.5)
 
 	await get_tree().create_timer(dig_duration).timeout
+	if not is_inside_tree():
+		return
 
 	var rolled_rarity := _roll_rarity()
 	var item_name := _pick_item_for_rarity(rolled_rarity)
 
-	_show_message("Found [%s]: %s" % [rolled_rarity, item_name], message_duration)
-	print("[TrashCan] Found [%s]: %s" % [rolled_rarity, item_name])
+	var added := false
+	if interactor and interactor.has_method("add_item"):
+		added = interactor.add_item(item_name, rolled_rarity, 1)
+
+	if added:
+		_show_message("Found [%s]: %s (Added to bag)" % [rolled_rarity, item_name], message_duration)
+	else:
+		_show_message("Found [%s]: %s (Bag full!)" % [rolled_rarity, item_name], message_duration)
+
+	print("[TrashCan] Found [%s]: %s | Added: %s" % [rolled_rarity, item_name, str(added)])
 
 	_is_digging = false
 	_cooldown_remaining = cooldown_after_dig

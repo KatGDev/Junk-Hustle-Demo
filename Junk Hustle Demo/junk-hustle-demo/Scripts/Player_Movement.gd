@@ -3,6 +3,9 @@ extends CharacterBody3D
 signal hp_changed(current_hp: int, max_hp: int)
 signal died
 signal respawned(spawn_position: Vector3)
+signal inventory_changed(inventory: Array)
+signal inventory_toggled(is_open: bool)
+signal item_used(item_name: String, rarity: String)
 
 @export_group("Movement")
 @export var move_speed := 8.0
@@ -15,6 +18,9 @@ signal respawned(spawn_position: Vector3)
 @export var tilt_upper_limit := PI / 3.0
 @export var tilt_lower_limit := -PI / 8.0
 
+@export_group("Interaction")
+@export var raycast_yaw_offset_deg := -90.0
+
 @export_group("Health")
 @export var max_hp := 100
 @export var invulnerability_duration := 1.0
@@ -25,6 +31,17 @@ signal respawned(spawn_position: Vector3)
 @export_group("Damage Feedback")
 @export var flash_color := Color(0.85, 0.08, 0.08, 0.35)
 @export var notification_duration := 0.9
+
+@export_group("Inventory")
+@export var max_inventory_slots := 20
+@export var inventory_action: StringName = &"Inventory"
+@export var consumable_heal_amounts: Dictionary = {
+	"Half-Eaten Bagel": 5,
+	"Rubber Duck": 50,
+	"Soup Can": 15,
+	"Full Soda Can": 10,
+}
+@export var item_icons: Dictionary = {}
 
 var hp: int = 100:
 	set(value):
@@ -38,6 +55,9 @@ var hp: int = 100:
 		if hp <= 0 and not _is_dead:
 			_die()
 
+var inventory: Array[Dictionary] = []
+var is_inventory_open := false
+
 var _is_dead := false
 var _invulnerability_timer := 0.0
 var _blink_timer := 0.0
@@ -48,14 +68,21 @@ var _last_movement_direction := Vector3.BACK
 var _gravity := -30.0
 var _can_double_jump := false
 
+@onready var _hud: Node = get_node_or_null("HUD")
 @onready var _camera_pivot: Node3D = %"Camera Pivot"
 @onready var _camera: Camera3D = %Camera3D
 @onready var _model: Node3D = %RatMerch
 @onready var _interaction_ray: RayCast3D = %RayCast3D
 
-@onready var _health_bar: ProgressBar = $HUD/HealthBar
-@onready var _damage_notification: Label = $HUD/DamageNotification
-@onready var _damage_flash: ColorRect = $HUD/DamageFlash
+@onready var _health_bar: ProgressBar = get_node_or_null("HUD/HealthBar")
+@onready var _damage_notification: Label = get_node_or_null("HUD/DamageNotification")
+@onready var _damage_flash: ColorRect = get_node_or_null("HUD/DamageFlash")
+@onready var _inventory_button: Button = get_node_or_null("HUD/InventoryButton")
+
+var _inventory_panel: Control
+var _inventory_header_label: Label
+var _inventory_rows_container: VBoxContainer
+var _inventory_status_label: Label
 
 
 func _ready() -> void:
@@ -67,23 +94,137 @@ func _ready() -> void:
 		_damage_notification.modulate.a = 0.0
 	if _damage_flash:
 		_damage_flash.color = Color(flash_color.r, flash_color.g, flash_color.b, 0.0)
+
+	_setup_interaction_ray()
+	_setup_inventory_menu()
+
+	if _inventory_button:
+		_inventory_button.pressed.connect(toggle_inventory)
+
+	_refresh_inventory_ui()
 	hp_changed.emit(hp, max_hp)
+	inventory_changed.emit(inventory)
+	inventory_toggled.emit(is_inventory_open)
+
+
+func _setup_interaction_ray() -> void:
+	if not _interaction_ray:
+		return
+	_interaction_ray.enabled = true
+
+
+func _sync_interaction_ray_rotation() -> void:
+	if not _interaction_ray or not _model:
+		return
+	_interaction_ray.global_rotation.y = _model.global_rotation.y + deg_to_rad(raycast_yaw_offset_deg)
+
+
+func _setup_inventory_menu() -> void:
+	var existing_panel := get_node_or_null("HUD/InventoryPanel") as Control
+	if existing_panel:
+		_inventory_panel = existing_panel
+		_inventory_header_label = existing_panel.get_node_or_null("Margin/VBox/HeaderBar/HeaderLabel") as Label
+		_inventory_rows_container = existing_panel.get_node_or_null("Margin/VBox/Scroll/ItemRows") as VBoxContainer
+		_inventory_status_label = existing_panel.get_node_or_null("Margin/VBox/StatusLabel") as Label
+		var existing_close := existing_panel.get_node_or_null("Margin/VBox/HeaderBar/CloseButton") as Button
+		if existing_close and not existing_close.pressed.is_connected(set_inventory_open.bind(false)):
+			existing_close.pressed.connect(set_inventory_open.bind(false))
+		_inventory_panel.visible = false
+		return
+
+	if not _hud:
+		return
+
+	var panel := PanelContainer.new()
+	panel.name = "InventoryPanel"
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.custom_minimum_size = Vector2(440, 340)
+	panel.position = Vector2(-220, -170)
+	panel.visible = false
+
+	var margin := MarginContainer.new()
+	margin.name = "Margin"
+	margin.add_theme_constant_override("margin_left", 16)
+	margin.add_theme_constant_override("margin_right", 16)
+	margin.add_theme_constant_override("margin_top", 14)
+	margin.add_theme_constant_override("margin_bottom", 14)
+	panel.add_child(margin)
+
+	var vbox := VBoxContainer.new()
+	vbox.name = "VBox"
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vbox.add_theme_constant_override("separation", 10)
+	margin.add_child(vbox)
+
+	var header_bar := HBoxContainer.new()
+	header_bar.name = "HeaderBar"
+	vbox.add_child(header_bar)
+
+	var header_label := Label.new()
+	header_label.name = "HeaderLabel"
+	header_label.text = "Inventory"
+	header_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header_label.add_theme_font_size_override("font_size", 20)
+	header_bar.add_child(header_label)
+
+	var close_button := Button.new()
+	close_button.name = "CloseButton"
+	close_button.text = "X"
+	close_button.custom_minimum_size = Vector2(32, 32)
+	close_button.pressed.connect(set_inventory_open.bind(false))
+	header_bar.add_child(close_button)
+
+	vbox.add_child(HSeparator.new())
+
+	var scroll := ScrollContainer.new()
+	scroll.name = "Scroll"
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vbox.add_child(scroll)
+
+	var rows := VBoxContainer.new()
+	rows.name = "ItemRows"
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 6)
+	scroll.add_child(rows)
+
+	var status_label := Label.new()
+	status_label.name = "StatusLabel"
+	status_label.text = ""
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(status_label)
+
+	_hud.add_child(panel)
+
+	_inventory_panel = panel
+	_inventory_header_label = header_label
+	_inventory_rows_container = rows
+	_inventory_status_label = status_label
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		print("Mouse released (Visible)")
-	elif event.is_action_pressed("left_click"):
+		if is_inventory_open:
+			set_inventory_open(false)
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			print("Mouse released (Visible)")
+	elif event.is_action_pressed("left_click") and not is_inventory_open:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		print("Mouse captured")
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not inventory_action.is_empty() and InputMap.has_action(inventory_action) and event.is_action_pressed(inventory_action):
+		toggle_inventory()
+		get_viewport().set_input_as_handled()
+		return
+
+	if is_inventory_open:
+		return
+
 	if event is InputEventMouseMotion:
-		# DEBUG PRINT: Shows if events are firing and if the mouse is captured
-		print("Mouse moved! Relative: ", event.relative, " | Mode: ", Input.get_mouse_mode())
-		
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 			_camera_input_direction += event.relative
 
@@ -91,19 +232,20 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	_update_invulnerability(delta)
 
+	if _is_dead or is_inventory_open:
+		_camera_input_direction = Vector2.ZERO
+		velocity.x = move_toward(velocity.x, 0.0, acceleration * delta)
+		velocity.z = move_toward(velocity.z, 0.0, acceleration * delta)
+		velocity.y += _gravity * delta
+		move_and_slide()
+		return
+
 	# --- Camera Rotation ---
 	_camera_pivot.rotation.y -= _camera_input_direction.x * mouse_sensitivity
 	_camera_pivot.rotation.z -= _camera_input_direction.y * mouse_sensitivity
 	_camera_pivot.rotation.z = clamp(_camera_pivot.rotation.z, tilt_lower_limit, tilt_upper_limit)
 
 	_camera_input_direction = Vector2.ZERO
-
-	if _is_dead:
-		velocity.x = move_toward(velocity.x, 0.0, acceleration * delta)
-		velocity.z = move_toward(velocity.z, 0.0, acceleration * delta)
-		velocity.y += _gravity * delta
-		move_and_slide()
-		return
 
 	# --- Movement ---
 	var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -128,21 +270,221 @@ func _physics_process(delta: float) -> void:
 		elif _can_double_jump:
 			velocity.y = jump_impulse
 			_can_double_jump = false
-	print("Input: ", raw_input, " | Vel: ", velocity)
+
 	move_and_slide()
 
 	# --- Model Rotation ---
 	if move_direction.length() > 0.2:
 		_last_movement_direction = move_direction
 	var target_angle := Vector3.BACK.signed_angle_to(_last_movement_direction, Vector3.UP)
-	_model.global_rotation.y = lerp_angle(_model.rotation.y, target_angle, rotation_speed * delta)
+	_model.global_rotation.y = lerp_angle(_model.global_rotation.y, target_angle, rotation_speed * delta)
+	_sync_interaction_ray_rotation()
 
 	# --- Interaction System ---
-	if _interaction_ray.is_colliding():
-		var hit_object: Object = _interaction_ray.get_collider()
-		if hit_object and hit_object.has_method("interact"):
-			if Input.is_action_just_pressed("interact"):
-				hit_object.interact()
+	if _interaction_ray:
+		_interaction_ray.force_raycast_update()
+		if _interaction_ray.is_colliding():
+			var hit_object: Object = _interaction_ray.get_collider()
+			if hit_object and hit_object.has_method("interact"):
+				if Input.is_action_just_pressed("interact"):
+					hit_object.interact(self)
+
+
+# --- Inventory System ---
+func toggle_inventory() -> void:
+	set_inventory_open(not is_inventory_open)
+
+
+func set_inventory_open(open: bool) -> void:
+	if _is_dead and open:
+		return
+	if is_inventory_open == open:
+		return
+
+	is_inventory_open = open
+	_camera_input_direction = Vector2.ZERO
+
+	if _inventory_panel:
+		_inventory_panel.visible = is_inventory_open
+	if _inventory_button:
+		_inventory_button.text = "Close Inventory" if is_inventory_open else "Inventory"
+
+	if is_inventory_open:
+		if _inventory_status_label:
+			_inventory_status_label.text = ""
+		_refresh_inventory_ui()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+	inventory_toggled.emit(is_inventory_open)
+
+
+func _refresh_inventory_ui() -> void:
+	if _inventory_header_label:
+		if max_inventory_slots > 0:
+			_inventory_header_label.text = "Inventory (%d/%d)" % [inventory.size(), max_inventory_slots]
+		else:
+			_inventory_header_label.text = "Inventory (%d)" % inventory.size()
+
+	if not _inventory_rows_container:
+		return
+
+	for child in _inventory_rows_container.get_children():
+		child.queue_free()
+
+	if inventory.is_empty():
+		var empty_label := Label.new()
+		empty_label.text = "Your inventory is empty. Dig through trash cans to find items!"
+		empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_inventory_rows_container.add_child(empty_label)
+		return
+
+	for entry in inventory:
+		var item_name := str(entry.get("name", "Unknown"))
+		var rarity := str(entry.get("rarity", "Common"))
+		var count := int(entry.get("count", 1))
+
+		var row := HBoxContainer.new()
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_theme_constant_override("separation", 8)
+
+		var icon_tex := item_icons.get(item_name) as Texture2D
+		if icon_tex:
+			var icon_rect := TextureRect.new()
+			icon_rect.texture = icon_tex
+			icon_rect.custom_minimum_size = Vector2(36, 36)
+			icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			row.add_child(icon_rect)
+
+		var item_label := Label.new()
+		item_label.text = "[%s] %s  x%d" % [rarity, item_name, count]
+		item_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		item_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(item_label)
+
+		var use_btn := Button.new()
+		use_btn.text = "Use"
+		use_btn.pressed.connect(_on_use_item_button_pressed.bind(item_name))
+		row.add_child(use_btn)
+
+		var drop_btn := Button.new()
+		drop_btn.text = "Drop"
+		drop_btn.pressed.connect(_on_drop_item_button_pressed.bind(item_name))
+		row.add_child(drop_btn)
+
+		_inventory_rows_container.add_child(row)
+
+
+func _on_use_item_button_pressed(item_name: String) -> void:
+	use_item(item_name)
+
+
+func _on_drop_item_button_pressed(item_name: String) -> void:
+	if remove_item(item_name, 1) and _inventory_status_label:
+		_inventory_status_label.text = "Dropped %s." % item_name
+
+
+func use_item(item_name: String) -> bool:
+	if not has_item(item_name, 1):
+		return false
+
+	var rarity := "Common"
+	for entry in inventory:
+		if entry.get("name", "") == item_name:
+			rarity = str(entry.get("rarity", "Common"))
+			break
+
+	var healed := false
+	if consumable_heal_amounts.has(item_name) and hp < max_hp:
+		var heal_amount := int(consumable_heal_amounts[item_name])
+		heal(heal_amount)
+		healed = true
+
+	remove_item(item_name, 1)
+	item_used.emit(item_name, rarity)
+
+	if _inventory_status_label:
+		if healed:
+			_inventory_status_label.text = "Used %s and restored HP!" % item_name
+		else:
+			_inventory_status_label.text = "Used %s." % item_name
+
+	return true
+
+
+func add_item(item_name: String, rarity: String = "Common", amount: int = 1) -> bool:
+	if item_name.is_empty() or amount <= 0:
+		return false
+
+	for entry in inventory:
+		if entry.get("name", "") == item_name and entry.get("rarity", "Common") == rarity:
+			entry["count"] = int(entry.get("count", 1)) + amount
+			_refresh_inventory_ui()
+			inventory_changed.emit(inventory)
+			return true
+
+	if max_inventory_slots > 0 and inventory.size() >= max_inventory_slots:
+		push_warning("Inventory full (%d/%d). Could not add '%s'." % [inventory.size(), max_inventory_slots, item_name])
+		return false
+
+	inventory.append({
+		"name": item_name,
+		"rarity": rarity,
+		"count": amount,
+	})
+	_refresh_inventory_ui()
+	inventory_changed.emit(inventory)
+	return true
+
+
+func remove_item(item_name: String, amount: int = 1) -> bool:
+	if item_name.is_empty() or amount <= 0:
+		return false
+
+	for i in range(inventory.size()):
+		var entry := inventory[i]
+		if entry.get("name", "") == item_name:
+			var current_count := int(entry.get("count", 1))
+			if current_count < amount:
+				return false
+			if current_count == amount:
+				inventory.remove_at(i)
+			else:
+				entry["count"] = current_count - amount
+			_refresh_inventory_ui()
+			inventory_changed.emit(inventory)
+			return true
+
+	return false
+
+
+func has_item(item_name: String, amount: int = 1) -> bool:
+	if item_name.is_empty() or amount <= 0:
+		return false
+
+	for entry in inventory:
+		if entry.get("name", "") == item_name:
+			return int(entry.get("count", 1)) >= amount
+	return false
+
+
+func clear_inventory() -> void:
+	inventory.clear()
+	_refresh_inventory_ui()
+	inventory_changed.emit(inventory)
+
+
+func get_inventory_summary() -> Array[String]:
+	var lines: Array[String] = []
+	for entry in inventory:
+		lines.append("[%s] %s x%d" % [
+			str(entry.get("rarity", "Common")),
+			str(entry.get("name", "Unknown")),
+			int(entry.get("count", 1)),
+		])
+	return lines
 
 
 func _update_invulnerability(delta: float) -> void:
@@ -190,8 +532,8 @@ func revive(new_hp: int = -1) -> void:
 	if _model:
 		_model.visible = true
 	hp = max_hp if new_hp < 0 else new_hp
-	_update_health_ui(0)
-	hp_changed.emit(hp, max_hp)
+	if _health_bar:
+		_update_health_ui(0)
 
 
 func _update_health_ui(delta_hp: int) -> void:
@@ -203,7 +545,6 @@ func _update_health_ui(delta_hp: int) -> void:
 		_health_bar.max_value = max_hp
 		_ui_tween.tween_property(_health_bar, "value", float(hp), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-	# Only show damage notification & flash when HP actually decreases
 	if delta_hp < 0:
 		var lost: int = absi(delta_hp)
 		if _damage_notification:
@@ -220,6 +561,7 @@ func _update_health_ui(delta_hp: int) -> void:
 func _die() -> void:
 	if _is_dead:
 		return
+	set_inventory_open(false)
 	_is_dead = true
 	_invulnerability_timer = 0.0
 	_blink_timer = 0.0
@@ -251,8 +593,8 @@ func _respawn() -> void:
 	_can_double_jump = true
 	_is_dead = false
 	hp = max_hp
-	_update_health_ui(0)
-	hp_changed.emit(hp, max_hp)
+	if _health_bar:
+		_update_health_ui(0)
 
 	if respawn_invulnerability_duration > 0.0:
 		_invulnerability_timer = respawn_invulnerability_duration
