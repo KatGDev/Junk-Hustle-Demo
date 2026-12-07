@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="JunkHustleDemo"
-run/main_scene="uid://bvia8ewtsgp5x"
+run/main_scene="uid://bsorqq36e3oib"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]

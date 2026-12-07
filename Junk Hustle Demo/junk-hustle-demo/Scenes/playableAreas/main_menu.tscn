@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bsorqq36e3oib"]
+
+[ext_resource type="Script" uid="uid://bkoqpssbmqomv" path="res://Scenes/playableAreas/main_menu.gd" id="1_hi8qs"]
+[ext_resource type="Texture2D" uid="uid://jyyes0n2jgs2" path="res://Assets/Models/gameBackground.png" id="2_a7usw"]
+[ext_resource type="Texture2D" uid="uid://ch52yundb8wjb" path="res://Assets/Models/mainMenu.png" id="3_4a420"]
+
+[node name="MainMenu" type="Control" unique_id=2043802431]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hi8qs")
+
+[node name="GameBackground" type="Sprite2D" parent="." unique_id=1998785912]
+position = Vector2(576, 324)
+scale = Vector2(0.5683276, 0.6067416)
+texture = ExtResource("2_a7usw")
+
+[node name="MainMenu" type="Sprite2D" parent="." unique_id=537125203]
+position = Vector2(189, 322)
+texture = ExtResource("3_4a420")
+
+[node name="PlayButton" type="Button" parent="." unique_id=1805630966]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 67.0
+offset_top = 145.0
+offset_right = 75.0
+offset_bottom = 153.0
+scale = Vector2(11.999997, 12.960001)
+flat = true
+
+[node name="SettingsButton" type="Button" parent="." unique_id=602455869]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 66.0
+offset_top = 278.0
+offset_right = 74.0
+offset_bottom = 286.0
+scale = Vector2(23.999994, 12.960001)
+flat = true
+
+[node name="QuitButton" type="Button" parent="." unique_id=362197025]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 61.0
+offset_top = 420.99997
+offset_right = 69.0
+offset_bottom = 428.99997
+scale = Vector2(11.999997, 12.960001)
+flat = true
