@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://g2y4mytq1c30"]
+
+[ext_resource type="Script" uid="uid://mnjegp5opxox" path="res://Scripts/vending_machine.gd" id="1_28tqu"]
+[ext_resource type="PackedScene" uid="uid://cqo1oji514pei" path="res://Assets/Models/vending.glb" id="2_2xu16"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q7ny2"]
+size = Vector3(1, 1.8433838, 1.0564575)
+
+[node name="VendingMachine" type="StaticBody3D" unique_id=994916403]
+script = ExtResource("1_28tqu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484003305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49493408, -0.49032593)
+shape = SubResource("BoxShape3D_q7ny2")
+
+[node name="vending" parent="." unique_id=836226834 instance=ExtResource("2_2xu16")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.438, -0.47)

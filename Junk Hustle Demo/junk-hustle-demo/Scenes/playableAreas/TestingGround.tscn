@@ -11,8 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://dovfk6rf1gi6j" path="res://Scenes/Objects/death_trigger.tscn" id="7_qefwy"]
 [ext_resource type="PackedScene" uid="uid://bfussao638axa" path="res://Assets/Models/Some assets/Crate.glb" id="10_pfqx2"]
 [ext_resource type="PackedScene" uid="uid://6wpcw55hio7l" path="res://Assets/Models/Some assets/environmentFenceBarbedWire.glb" id="16_55fgh"]
-[ext_resource type="PackedScene" uid="uid://ok7n7n5qy4xu" path="res://Assets/buildings/NewBuilding-KA2.glb" id="24_odvc2"]
-[ext_resource type="PackedScene" uid="uid://cnir3fwtvetc8" path="res://Assets/buildings/Building_Bad_KA.glb" id="25_tf6h4"]
+[ext_resource type="PackedScene" uid="uid://ok7n7n5qy4xu" path="res://Assets/Models/Imported Assets/buildings/NewBuilding-KA2.glb" id="24_odvc2"]
+[ext_resource type="PackedScene" uid="uid://cnir3fwtvetc8" path="res://Assets/Models/Imported Assets/buildings/Building_Bad_KA.glb" id="25_tf6h4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4vnqh"]
 
